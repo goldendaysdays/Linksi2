@@ -3,6 +3,7 @@ package com.linksi.app.ui.screens
 import android.os.Build
 import androidx.compose.animation.*
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -16,12 +17,23 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.linksi.app.R
 import com.linksi.app.ui.components.ExpressiveSettingsCard
+import com.linksi.app.ui.theme.APP_ACCENT
+import com.linksi.app.ui.theme.AccentHues
+import com.linksi.app.ui.theme.DEFAULT_ACCENT
+import com.linksi.app.ui.theme.accentSwatch
+import com.linksi.app.utils.dataStore
+import androidx.datastore.preferences.core.edit
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -118,6 +130,51 @@ fun ThemeSettingsScreen(
                         selected = currentThemeMode == "dark",
                         onClick = { onThemeSelected("dark") }
                     )
+                }
+            }
+
+            // Colour Section
+            item {
+                val context = LocalContext.current
+                val scope = rememberCoroutineScope()
+                val accent by remember {
+                    context.dataStore.data.map { it[APP_ACCENT] ?: DEFAULT_ACCENT }
+                }.collectAsState(initial = DEFAULT_ACCENT)
+
+                Text(
+                    text = "Color",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 4.dp)
+                )
+                ExpressiveSettingsCard {
+                    AccentHues.keys.chunked(4).forEach { row ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
+                            horizontalArrangement = Arrangement.SpaceEvenly
+                        ) {
+                            row.forEach { name ->
+                                Box(
+                                    modifier = Modifier
+                                        .size(52.dp)
+                                        .clip(CircleShape)
+                                        .background(accentSwatch(name))
+                                        .border(2.dp, MaterialTheme.colorScheme.outline, CircleShape)
+                                        .clickable {
+                                            scope.launch { context.dataStore.edit { it[APP_ACCENT] = name } }
+                                            onDynamicColorToggled(false)
+                                        }
+                                        .semantics { contentDescription = name },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    if (!useDynamicColor && accent == name) {
+                                        Icon(Icons.Outlined.Check, null, tint = Color.White)
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
