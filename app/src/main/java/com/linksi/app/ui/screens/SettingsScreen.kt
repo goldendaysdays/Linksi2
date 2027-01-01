@@ -58,9 +58,10 @@ fun SettingsScreen(
     var showSecuritySettings by remember { mutableStateOf(false) }
     var showSecurityAuth by remember { mutableStateOf(false) }
     var showTrashBin by remember { mutableStateOf(false) }
+    var showBrokenLinks by remember { mutableStateOf(false) }
 
     // Handle system back button
-    BackHandler(enabled = !showAiOrganizer && !showImportExport && !showAiSettings && !showThemeSettings && !showSecuritySettings && !showSecurityAuth && !showTrashBin) {
+    BackHandler(enabled = !showAiOrganizer && !showImportExport && !showAiSettings && !showThemeSettings && !showSecuritySettings && !showSecurityAuth && !showTrashBin && !showBrokenLinks) {
         onBack()
     }
 
@@ -195,6 +196,22 @@ fun SettingsScreen(
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                    )
+                    HorizontalDivider(
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        color = MaterialTheme.colorScheme.outlineVariant
+                    )
+                    SettingsItem(
+                        icon = Icons.Outlined.LinkOff,
+                        title = "Broken link checker",
+                        subtitle = "Find saved links that no longer work",
+                        onClick = { showBrokenLinks = true },
+                        trailingContent = {
+                            Icon(
+                                Icons.Outlined.ChevronRight, null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     )
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = 16.dp),
@@ -496,6 +513,16 @@ fun SettingsScreen(
             onQuickFiltersToggled = { viewModel.setShowQuickFilters(it) },
             onBack = { showThemeSettings = false }
         )
+    }
+
+    // ── Broken link checker overlay ──────────────────────────
+    AnimatedVisibility(
+        visible = showBrokenLinks,
+        enter = slideInHorizontally(initialOffsetX = { it }),
+        exit = slideOutHorizontally(targetOffsetX = { it })
+    ) {
+        BackHandler { showBrokenLinks = false }
+        BrokenLinksScreen(onBack = { showBrokenLinks = false })
     }
 
     // ── AI Settings overlay ──────────────────────────────────
