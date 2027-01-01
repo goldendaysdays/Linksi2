@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Keep saved keys out of phone backups; links are still backed up -->
+    <exclude domain="sharedpref" path="." />
+</full-backup-content>
