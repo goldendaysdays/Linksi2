@@ -268,8 +268,8 @@ fun HomeScreen(
                         onClick = viewModel::showAddLinkDialog,
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary,
-                        shape = CircleShape,
-                        modifier = Modifier.padding(bottom = fabBottomPadding)
+                        shape = RoundedCornerShape(24.dp),
+                        modifier = Modifier.padding(bottom = fabBottomPadding).size(72.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Add,
@@ -670,7 +670,7 @@ fun HomeScreen(
                 .padding(16.dp)
         ) {
             Card(
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant
                 ),
@@ -1043,10 +1043,25 @@ fun EmptyState(hasSearch: Boolean, onAddLink: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(text = if (hasSearch) "🔍" else "🔗", fontSize = 64.sp)
+            Box(
+                modifier = Modifier
+                    .size(128.dp)
+                    .background(
+                        MaterialTheme.colorScheme.primaryContainer,
+                        RoundedCornerShape(topStart = 56.dp, topEnd = 24.dp, bottomStart = 24.dp, bottomEnd = 56.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = if (hasSearch) Icons.Filled.Search else Icons.Filled.Add,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(56.dp)
+                )
+            }
             Text(
                 text = if (hasSearch) stringResource(id = com.linksi.app.R.string.no_links_found) else stringResource(id = com.linksi.app.R.string.no_links),
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.onBackground
             )
             Text(
