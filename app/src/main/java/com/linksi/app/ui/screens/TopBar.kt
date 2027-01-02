@@ -1,6 +1,9 @@
 package com.linksi.app.ui.screens
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -56,69 +59,37 @@ fun LinksTopBar(
             }
         },
         actions = {
-            Button(
-                onClick = onViewModeToggle,
-                shape = startingShape,
-                modifier = Modifier
-                    .widthIn(min = 1.dp)
-                    .padding(end = 2.dp),
-                contentPadding = PaddingValues(12.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                )
-            ) {
-                Icon(
-                    if (viewMode == ViewMode.LIST) Icons.Outlined.GridView else Icons.Outlined.ViewList,
-                    stringResource(R.string.toggle_view)
-                )
-            }
-            Button(
-                onClick = onSortClick,
-                shape = middleShape,
-                modifier = Modifier
-                    .widthIn(min = 1.dp)
-                    .padding(end = 2.dp),
-                contentPadding = PaddingValues(12.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                )
-            ) {
-                Icon(Icons.Outlined.Sort, stringResource(R.string.sort))
-            }
-            Button(
-                onClick = onFoldersClick,
-                shape = middleShape,
-                modifier = Modifier
-                    .widthIn(min = 1.dp)
-                    .padding(end = 2.dp),
-                contentPadding = PaddingValues(12.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                )
-            ) {
-                Icon(Icons.Outlined.Folder, stringResource(R.string.folders))
-            }
-            Button(
-                onClick = onSettingsClick,
-                shape = endingShape,
-                modifier = Modifier
-                    .widthIn(min = 1.dp)
-                    .padding(end = 2.dp),
-                contentPadding = PaddingValues(12.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                )
-            ) {
-                Icon(Icons.Outlined.Settings, stringResource(R.string.settings))
-            }
+            TopIcon(
+                if (viewMode == ViewMode.LIST) Icons.Rounded.GridView else Icons.Rounded.ViewAgenda,
+                stringResource(R.string.toggle_view), 0, onViewModeToggle
+            )
+            TopIcon(Icons.Rounded.SwapVert, stringResource(R.string.sort), 1, onSortClick)
+            TopIcon(Icons.Rounded.Folder, stringResource(R.string.folders), 2, onFoldersClick)
+            TopIcon(Icons.Rounded.Settings, stringResource(R.string.settings), 3, onSettingsClick)
         },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surface,
             titleContentColor = MaterialTheme.colorScheme.onSurface
         )
     )
+}
+
+@Composable
+private fun TopIcon(icon: ImageVector, label: String, index: Int, onClick: () -> Unit) {
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    // lavender, sage, peach, sky
+    val light = listOf(0xFFEAE4FF, 0xFFE1F1E8, 0xFFFAE7DA, 0xFFE0EEFC)
+    val deep = listOf(0xFF3B315C, 0xFF24453A, 0xFF52372A, 0xFF243F5A)
+    val ink = listOf(0xFF6650A4, 0xFF2F7A5C, 0xFFA85F35, 0xFF2D6A9F)
+    FilledIconButton(
+        onClick = onClick,
+        shape = RoundedCornerShape(18.dp),
+        modifier = Modifier.padding(end = 4.dp).size(46.dp),
+        colors = IconButtonDefaults.filledIconButtonColors(
+            containerColor = Color(if (dark) deep[index] else light[index]),
+            contentColor = Color(if (dark) light[index] else ink[index])
+        )
+    ) {
+        Icon(icon, label)
+    }
 }
