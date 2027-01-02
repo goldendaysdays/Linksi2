@@ -1,5 +1,6 @@
 package com.linksi.app.ui.components
 
+import androidx.compose.ui.graphics.luminance
 import android.content.Intent
 import android.net.Uri
 import androidx.core.net.toUri
@@ -91,11 +92,8 @@ fun LinkCard(
 
     val context = LocalContext.current
 
-    val cardColor = when {
-        isSelected -> MaterialTheme.colorScheme.secondaryContainer
-        !link.isRead -> MaterialTheme.colorScheme.surfaceVariant
-        else -> MaterialTheme.colorScheme.surfaceVariant
-    }
+    val cardColor = if (isSelected) MaterialTheme.colorScheme.secondaryContainer
+        else pastelFor(link.id)
 
     var swipeConfirmed by remember { mutableStateOf(false) }
 
@@ -559,7 +557,7 @@ fun LinkGridCard(
             containerColor = if (isSelected)
                 MaterialTheme.colorScheme.secondaryContainer
             else
-                MaterialTheme.colorScheme.surfaceVariant
+                pastelFor(link.id)
         )
     ) {
         Box {
@@ -600,7 +598,7 @@ fun LinkGridCard(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(70.dp)
-                                .background(MaterialTheme.colorScheme.primaryContainer),
+                                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)),
                             contentAlignment = Alignment.Center
                         ) {
                             FaviconImage(
@@ -615,7 +613,7 @@ fun LinkGridCard(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(70.dp)
-                            .background(MaterialTheme.colorScheme.primaryContainer),
+                            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)),
                         contentAlignment = Alignment.Center
                     ) {
                         FaviconImage(
@@ -2563,4 +2561,16 @@ fun StatsPill(upvotes: Int, numComments: Int, modifier: Modifier = Modifier) {
             color = Color.White
         )
     }
+}
+
+// Each saved link keeps its own colour
+@Composable
+private fun pastelFor(id: Long): Color {
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    // lavender, sage, peach, sky, rose, butter
+    val colors = if (dark)
+        listOf(0xFF342D4F, 0xFF243D33, 0xFF4A3228, 0xFF223A52, 0xFF4A2B39, 0xFF443B22)
+    else
+        listOf(0xFFEAE4FF, 0xFFE1F1E8, 0xFFFAE7DA, 0xFFE0EEFC, 0xFFFBE3EC, 0xFFF8F0CC)
+    return Color(colors[(id % colors.size).toInt()])
 }
