@@ -554,7 +554,7 @@ fun LinkGridCard(
                 onClick = onClick,
                 onLongClick = onLongPress
             ),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.elevatedCardColors(
             containerColor = if (isSelected)
                 MaterialTheme.colorScheme.secondaryContainer
@@ -1006,7 +1006,7 @@ fun LinkOptionsSheet(
                     ) {
                         // Copy link — wide
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = RoundedCornerShape(28.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant,
                             modifier = Modifier
                                 .weight(1f)
@@ -1065,7 +1065,7 @@ fun LinkOptionsSheet(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = RoundedCornerShape(28.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant,
                             modifier = Modifier
                                 .weight(1f)
@@ -1092,11 +1092,11 @@ fun LinkOptionsSheet(
                             }
                         }
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = RoundedCornerShape(28.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant,
                             modifier = Modifier
                                 .size(56.dp)
-                                .clip(RoundedCornerShape(16.dp))
+                                .clip(RoundedCornerShape(28.dp))
                                 .clickable(enabled = !isRefreshingMetadata) {
                                     onRefreshMetadata(link)
                                 }
@@ -1263,7 +1263,7 @@ fun OptionsSquareButton(
     onClick: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(28.dp),
         color = MaterialTheme.colorScheme.surfaceVariant,
         modifier = Modifier
             .size(56.dp)
@@ -1289,11 +1289,11 @@ fun OptionsFullRow(
     onClick: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(28.dp),
         color = MaterialTheme.colorScheme.surfaceVariant,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(28.dp))
             .clickable { onClick() }
     ) {
         Row(
@@ -1337,7 +1337,7 @@ fun SheetIconButton(
     onClick: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surfaceVariant,
         modifier = Modifier
             .size(if (label != null) 64.dp else 52.dp)
@@ -1376,7 +1376,7 @@ fun SheetTextButton(
     onClick: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surfaceVariant,
         modifier = modifier
             .height(52.dp)
@@ -1574,7 +1574,7 @@ fun ReminderBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(20.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant,
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1651,17 +1651,17 @@ fun ReminderOptionCard(
     val borderColor = if (isSelected) selectedBorderColor else Color.Transparent
 
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(28.dp),
         color = surfaceColor,
         modifier = modifier
             .height(90.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(28.dp))
             .clickable { onClick() }
             .then(
                 if (isSelected) Modifier.border(
                     2.dp,
                     borderColor,
-                    RoundedCornerShape(16.dp)
+                    RoundedCornerShape(28.dp)
                 ) else Modifier
             )
     ) {
@@ -1750,7 +1750,7 @@ fun NoteBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(140.dp),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(28.dp),
                 maxLines = 6
             )
 
@@ -1759,7 +1759,7 @@ fun NoteBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp),
-                shape = RoundedCornerShape(14.dp)
+                shape = RoundedCornerShape(20.dp)
             ) { Text(stringResource(R.string.save_note), style = MaterialTheme.typography.titleMedium) }
         }
     }
@@ -1927,7 +1927,7 @@ fun ExpiryBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(20.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant,
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -2104,12 +2104,12 @@ fun TagManagerSheet(
                 )
                 // Delete mode toggle
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(20.dp),
                     color = if (isDeleteMode)
                         MaterialTheme.colorScheme.errorContainer
                     else
                         MaterialTheme.colorScheme.surfaceVariant,
-                    modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { isDeleteMode = !isDeleteMode }
+                    modifier = Modifier.clip(RoundedCornerShape(20.dp)).clickable { isDeleteMode = !isDeleteMode }
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -2140,7 +2140,7 @@ fun TagManagerSheet(
             // Delete mode banner
             AnimatedVisibility(visible = isDeleteMode) {
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(20.dp),
                     color = MaterialTheme.colorScheme.errorContainer
                 ) {
                     Row(
@@ -2198,7 +2198,7 @@ fun TagManagerSheet(
                             }
                         }
                     }),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(20.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -2233,9 +2233,9 @@ fun TagManagerSheet(
                             ) {
                                 allKnownTags.forEach { tag ->
                                     Surface(
-                                        shape = RoundedCornerShape(12.dp),
+                                        shape = RoundedCornerShape(20.dp),
                                         color = MaterialTheme.colorScheme.errorContainer,
-                                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable {
+                                        modifier = Modifier.clip(RoundedCornerShape(20.dp)).clickable {
                                             tagToConfirmDelete = tag
                                         }
                                     ) {
@@ -2280,7 +2280,7 @@ fun TagManagerSheet(
                                             selected = true,
                                             onClick = { toggleTag(tag) },
                                             label = { Text("#$tag") },
-                                            shape = RoundedCornerShape(12.dp)
+                                            shape = RoundedCornerShape(20.dp)
                                         )
                                     }
                                 }
@@ -2313,7 +2313,7 @@ fun TagManagerSheet(
                                             leadingIcon = {
                                                 Icon(Icons.Default.Add, null, Modifier.size(16.dp))
                                             },
-                                            shape = RoundedCornerShape(12.dp),
+                                            shape = RoundedCornerShape(20.dp),
                                             colors = AssistChipDefaults.assistChipColors(
                                                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                                                 labelColor = MaterialTheme.colorScheme.onSecondaryContainer
@@ -2325,7 +2325,7 @@ fun TagManagerSheet(
                                             selected = false,
                                             onClick = { toggleTag(tag) },
                                             label = { Text("#$tag") },
-                                            shape = RoundedCornerShape(12.dp)
+                                            shape = RoundedCornerShape(20.dp)
                                         )
                                     }
                                 }
@@ -2359,7 +2359,7 @@ fun TagManagerSheet(
                         onSave(finalTags.toList())
                     },
                     modifier = Modifier.fillMaxWidth().height(56.dp),
-                    shape = RoundedCornerShape(16.dp)
+                    shape = RoundedCornerShape(28.dp)
                 ) {
                     Text(stringResource(R.string.save_tags), style = MaterialTheme.typography.titleMedium)
                 }
